@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Royal Enfield Bike Management — Explore India's most iconic motorcycles and book your ride today." />
+  <title>Royal Enfield — Bike Management System</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700;1,900&family=Inter:wght@300;400;500;600&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+     CONFETTI
+═══════════════════════════════════════════ -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+
+    <div class="nav-logo" onclick="showSection('sec-hero')" role="button" tabindex="0" aria-label="Royal Enfield Home">
+      <div class="nav-logo-mark" aria-hidden="true">
+        <i class="fas fa-motorcycle"></i>
+      </div>
+      <div class="nav-logo-text">
+        <span class="nav-brand">Royal Enfield</span>
+        <span class="nav-tagline">Made Like A Gun</span>
+      </div>
+    </div>
+
+    <ul class="nav-links" id="nav-links" role="list">
+      <li>
+        <button class="nav-link active" data-sec="sec-hero" aria-label="Home">
+          Home
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-sec="sec-fleet" aria-label="Our Fleet">
+          Our Fleet
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-sec="sec-history" aria-label="Booking History">
+          Bookings
+        </button>
+      </li>
+    </ul>
+
+    <button class="nav-cta" data-sec="sec-fleet" onclick="showSection('sec-fleet')" aria-label="Book a bike">
+      Book a Ride
+    </button>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+     SECTION: HERO
+═══════════════════════════════════════════ -->
+  <section class="section active" id="sec-hero" aria-label="Welcome">
+
+    <div class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-line" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-overline">Est. 1901 &nbsp;·&nbsp; India's Finest</div>
+
+        <h1 class="hero-title">
+          Born to<br>
+          <em>Ride Free</em>
+        </h1>
+
+        <p class="hero-sub">
+          More than a motorcycle — it's a statement. Explore our legendary fleet
+          and book your Royal Enfield today.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-gold" id="hero-explore" aria-label="Explore bike fleet">
+            Explore Fleet &nbsp;<i class="fas fa-arrow-right"></i>
+          </button>
+          <button class="btn btn-outline" id="hero-history" aria-label="View booking history">
+            <i class="fas fa-history"></i>&nbsp; My Bookings
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-scroll" aria-hidden="true">
+        <div class="hero-scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </div>
+
+    <!-- Inline stats strip -->
+    <div style="background:#0D0D0D;border-top:1px solid #1E1E1E;border-bottom:1px solid #1E1E1E;">
+      <div style="max-width:1400px;margin:0 auto;padding:28px 48px;display:flex;gap:0;flex-wrap:wrap;">
+        <div style="flex:1;min-width:160px;padding:0 32px 0 0;border-right:1px solid #1E1E1E;">
+          <div style="font-family:'Rajdhani',sans-serif;font-size:2.2rem;font-weight:700;color:#C9A227;line-height:1;">8
+          </div>
+          <div style="font-size:0.68rem;letter-spacing:.14em;text-transform:uppercase;color:#5A5A5A;margin-top:4px;">
+            Models Available</div>
+        </div>
+        <div style="flex:1;min-width:160px;padding:0 32px;border-right:1px solid #1E1E1E;">
+          <div style="font-family:'Rajdhani',sans-serif;font-size:2.2rem;font-weight:700;color:#C9A227;line-height:1;">
+            123+</div>
+          <div style="font-size:0.68rem;letter-spacing:.14em;text-transform:uppercase;color:#5A5A5A;margin-top:4px;">
+            Years of Legacy</div>
+        </div>
+        <div style="flex:1;min-width:160px;padding:0 32px;border-right:1px solid #1E1E1E;">
+          <div style="font-family:'Rajdhani',sans-serif;font-size:2.2rem;font-weight:700;color:#C9A227;line-height:1;">
+            1.5M+</div>
+          <div style="font-size:0.68rem;letter-spacing:.14em;text-transform:uppercase;color:#5A5A5A;margin-top:4px;">
+            Riders Worldwide</div>
+        </div>
+        <div style="flex:1;min-width:160px;padding:0 0 0 32px;">
+          <div style="font-family:'Rajdhani',sans-serif;font-size:2.2rem;font-weight:700;color:#C9A227;line-height:1;">
+            50+</div>
+          <div style="font-size:0.68rem;letter-spacing:.14em;text-transform:uppercase;color:#5A5A5A;margin-top:4px;">
+            Countries</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer in hero section -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand"><i class="fas fa-motorcycle"></i>&nbsp; Royal Enfield</div>
+          <div class="footer-slogan">Made Like A Gun · Since 1901</div>
+        </div>
+        <nav class="footer-socials" aria-label="Social media">
+          <a class="footer-social" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a class="footer-social" href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a class="footer-social" href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a class="footer-social" href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </nav>
+      </div>
+      <div class="footer-copy">
+        <span>&copy; 2025 <span>Royal Enfield Bike Management System</span></span>
+        <span>All rights reserved</span>
+      </div>
+    </footer>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+     SECTION: FLEET
+═══════════════════════════════════════════ -->
+  <section class="section" id="sec-fleet" aria-label="Our bike fleet">
+
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="page-header-left">
+        <div class="page-eyebrow">Our Collection</div>
+        <h1 class="page-title">The <em>Fleet</em></h1>
+        <p class="page-subtitle">
+          Eight iconic machines. Each one a chapter in the Royal Enfield story.
+          Choose yours.
+        </p>
+      </div>
+    </header>
+
+    <!-- Filters -->
+    <div class="filter-section" role="group" aria-label="Filter bikes by type">
+      <div class="filter-group">
+        <button class="filter-pill active" data-filter="All" aria-label="Show all bikes">All</button>
+        <button class="filter-pill" data-filter="Classic" aria-label="Filter Classic bikes">Classic</button>
+        <button class="filter-pill" data-filter="Cruiser" aria-label="Filter Cruiser bikes">Cruiser</button>
+        <button class="filter-pill" data-filter="Adventure" aria-label="Filter Adventure bikes">Adventure</button>
+        <button class="filter-pill" data-filter="Sports" aria-label="Filter Sports bikes">Cafe Racer</button>
+      </div>
+      <span class="bike-count" id="bike-count" aria-live="polite"></span>
+    </div>
+
+    <!-- Grid -->
+    <div class="fleet-section">
+      <div class="bike-grid" id="bike-grid" aria-live="polite" aria-label="Bike listings">
+        <!-- injected by script.js -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand"><i class="fas fa-motorcycle"></i>&nbsp; Royal Enfield</div>
+          <div class="footer-slogan">Made Like A Gun · Since 1901</div>
+        </div>
+        <nav class="footer-socials" aria-label="Social media">
+          <a class="footer-social" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a class="footer-social" href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a class="footer-social" href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a class="footer-social" href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </nav>
+      </div>
+      <div class="footer-copy">
+        <span>&copy; 2025 <span>Royal Enfield Bike Management System</span></span>
+        <span>All rights reserved</span>
+      </div>
+    </footer>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+     SECTION: BOOKING HISTORY
+═══════════════════════════════════════════ -->
+  <section class="section" id="sec-history" aria-label="Booking history">
+
+    <header class="page-header">
+      <div class="page-header-left">
+        <div class="page-eyebrow">Your Rides</div>
+        <h1 class="page-title">Booking <em>History</em></h1>
+        <p class="page-subtitle">All your confirmed Royal Enfield bookings in one place.</p>
+      </div>
+    </header>
+
+    <div class="history-section">
+
+      <!-- Stats -->
+      <div class="stat-row" aria-label="Booking statistics">
+        <div class="stat-box">
+          <div class="stat-icon-wrap gold"><i class="fas fa-calendar-check"></i></div>
+          <div>
+            <div class="stat-val" id="stat-total">—</div>
+            <div class="stat-lbl">Total Bookings</div>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon-wrap gold"><i class="fas fa-indian-rupee-sign"></i></div>
+          <div>
+            <div class="stat-val" id="stat-revenue">—</div>
+            <div class="stat-lbl">Total Value</div>
+          </div>
+        </div>
+        <div class="stat-box" style="flex:0.5;min-width:160px;">
+          <div class="stat-icon-wrap green"><i class="fas fa-circle-check"></i></div>
+          <div>
+            <div class="stat-val" style="color:var(--success);">LIVE</div>
+            <div class="stat-lbl">System Status</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="history-toolbar">
+        <div class="search-wrap">
+          <i class="fas fa-search search-icon-el" aria-hidden="true"></i>
+          <input type="search" id="search-field" class="search-field" placeholder="Search by name, bike, booking ID..."
+            aria-label="Search bookings" />
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="initHistory()" aria-label="Refresh bookings">
+          <i class="fas fa-sync-alt"></i>&nbsp; Refresh
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <table class="bookings-table" aria-label="Booking history table">
+          <thead>
+            <tr>
+              <th scope="col">Booking ID</th>
+              <th scope="col">Bike</th>
+              <th scope="col">Customer</th>
+              <th scope="col">Email</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Date</th>
+              <th scope="col">Price</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody" aria-live="polite">
+            <tr>
+              <td colspan="8" style="text-align:center;padding:40px;color:var(--text-muted);">
+                Loading...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand"><i class="fas fa-motorcycle"></i>&nbsp; Royal Enfield</div>
+          <div class="footer-slogan">Made Like A Gun · Since 1901</div>
+        </div>
+        <nav class="footer-socials" aria-label="Social media">
+          <a class="footer-social" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a class="footer-social" href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a class="footer-social" href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a class="footer-social" href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </nav>
+      </div>
+      <div class="footer-copy">
+        <span>&copy; 2025 <span>Royal Enfield Bike Management System</span></span>
+        <span>All rights reserved</span>
+      </div>
+    </footer>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+     BOOKING MODAL
+═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title-label">
+
+    <div class="modal">
+
+      <!-- Left: Bike Summary -->
+      <div class="modal-bike-panel" aria-label="Selected bike details">
+        <div class="modal-bike-img-wrap">
+          <img id="modal-img" class="modal-bike-img" src="" alt="" loading="lazy"
+            onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop'" />
+          <div class="modal-bike-overlay"></div>
+        </div>
+        <div class="modal-bike-info">
+          <div class="modal-bike-tag" id="modal-tag">Classic</div>
+          <h2 class="modal-bike-name" id="modal-name">Bike Name</h2>
+          <p class="modal-bike-desc" id="modal-desc">Description</p>
+          <div class="modal-bike-specs">
+            <div class="spec-item">
+              <span class="spec-label">Engine</span>
+              <span class="spec-value" id="modal-cc">—</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Booking Price</span>
+              <span class="spec-value gold" id="modal-price">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="modal-form-panel">
+        <div class="modal-close-row">
+          <h3 class="modal-title" id="modal-title-label">Your Details</h3>
+          <button class="modal-close" id="modal-close" aria-label="Close booking modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <!-- Banner -->
+        <div class="modal-banner" id="modal-banner" role="alert" aria-live="polite"></div>
+
+        <!-- Form -->
+        <form id="booking-form" novalidate aria-label="Booking form">
+
+          <div class="form-group">
+            <label class="form-label" for="f-name">Full Name</label>
+            <input type="text" id="f-name" name="customerName" class="form-input" placeholder="Rahul Sharma" required
+              autocomplete="name" aria-describedby="f-name-err" />
+            <span class="field-err" id="f-name-err" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-email">Email Address</label>
+            <input type="email" id="f-email" name="customerEmail" class="form-input" placeholder="rahul@example.com"
+              required autocomplete="email" aria-describedby="f-email-err" />
+            <span class="field-err" id="f-email-err" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-phone">Phone Number</label>
+            <input type="tel" id="f-phone" name="customerPhone" class="form-input" placeholder="9876543210" required
+              maxlength="10" autocomplete="tel" aria-describedby="f-phone-err" />
+            <span class="field-err" id="f-phone-err" role="alert"></span>
+          </div>
+
+          <button type="submit" class="btn btn-gold form-submit" id="submit-btn">
+            Confirm Booking &nbsp;<i class="fas fa-arrow-right"></i>
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>

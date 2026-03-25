@@ -1,0 +1,5 @@
+backend/out/
+*.class
+.vscode/
+.idea/
+*.log
